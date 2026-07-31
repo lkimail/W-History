@@ -1,0 +1,2 @@
+import type { GeocodingResponse,Location } from '../../types/weather';
+export async function searchLocations(query:string,signal?:AbortSignal):Promise<Location[]>{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=ko&format=json`,{signal});if(!r.ok)throw new Error(`지역 검색 실패 (${r.status})`);let data:GeocodingResponse;try{data=await r.json() as GeocodingResponse}catch{throw new Error('지역 검색 응답을 읽지 못했습니다.')}return(data.results??[]).map(v=>({...v,id:String(v.id)}))}

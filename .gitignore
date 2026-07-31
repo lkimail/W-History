@@ -1,0 +1,4 @@
+weather-app/node_modules/
+weather-app/dist/
+weather-app/.vite/
+*.log

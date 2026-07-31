@@ -1,0 +1,3 @@
+import{useEffect,useRef}from'react';import type{Location}from'../types/weather';
+const SEOUL:Location={id:'seoul-default',name:'서울',country:'대한민국',latitude:37.5665,longitude:126.978};
+export function useGeolocation(empty:boolean,onFound:(v:Location,message?:string)=>void){const done=useRef(false);useEffect(()=>{if(!empty||done.current)return;done.current=true;if(!navigator.geolocation){onFound(SEOUL,'위치를 사용할 수 없어 서울을 표시합니다. 검색으로 지역을 바꿀 수 있어요.');return}navigator.geolocation.getCurrentPosition(p=>onFound({id:`current-${p.coords.latitude.toFixed(3)}`,name:'현재 위치',latitude:p.coords.latitude,longitude:p.coords.longitude}),()=>onFound(SEOUL,'위치 권한을 사용할 수 없어 서울을 표시합니다. 검색으로 지역을 바꿀 수 있어요.'),{timeout:7000})},[empty,onFound])}

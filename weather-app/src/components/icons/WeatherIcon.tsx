@@ -1,0 +1,2 @@
+import{getWeatherInfo}from'../../lib/weatherCode';
+export function WeatherIcon({code,isDay=true,size=44}:{code:number;isDay?:boolean;size?:number}){const{kind}=getWeatherInfo(code,isDay);const symbol={clear:isDay?'☀️':'🌙',partly:'🌤️',cloudy:'☁️',rain:'🌧️',snow:'🌨️',storm:'⛈️',fog:'🌫️'}[kind];return <span role="img" aria-label={getWeatherInfo(code,isDay).label} style={{fontSize:size,lineHeight:1}}>{symbol}</span>}
