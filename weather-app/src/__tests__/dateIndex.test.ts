@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { dateInTimezone, findTodayIndex, getPastDayData, sliceNext24Hours } from '../lib/dateIndex';
 import fixture from './fixtures/response.json';
 import type { WeatherResponse } from '../types/weather';
@@ -21,7 +21,12 @@ describe('date indexing', () => {
     expect(dateInTimezone('Asia/Seoul', now)).toBe('2026-07-31');
     expect(findTodayIndex(response.daily.time, 'Asia/Seoul', now)).toBe(3);
   });
-  it('returns yesterday data', () => expect(getPastDayData(response, 1)?.date).toBe('2026-07-30'));
+  it('returns yesterday data', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-07-30T15:30:00Z'));
+    try { expect(getPastDayData(response, 1)?.date).toBe('2026-07-30'); }
+    finally { vi.useRealTimers(); }
+  });
   it('returns the next 24 full hours', () => {
     const hourly = sliceNext24Hours(response.hourly, '2026-07-31T10:22');
     expect(hourly.time).toHaveLength(24);
