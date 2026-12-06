@@ -33,6 +33,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Include VOCA game
+        run: mkdir -p dist/voca-game && cp ../voca-game/index.html dist/voca-game/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
